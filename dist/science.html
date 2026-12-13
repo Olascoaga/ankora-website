@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the methods, engine specifications, benchmarks and limits of Ankora’s molecular docking workflows.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ankora — Molecular docking, with the scientist in control">
+  <meta property="og:description" content="Inspect. Prepare. Screen. Validate. Review. A local, open-source scientific workbench for Windows 11 and Linux x86_64 RC.">
+  <meta property="og:url" content="https://olascoaga.github.io/ankora-website/science.html">
+  <meta property="og:image" content="https://olascoaga.github.io/ankora-website/assets/pose-review.jpg">
+  <meta property="og:image:alt" content="Ankora current pose review: linked molecular structure, 2D interaction diagram and recorded contacts">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://olascoaga.github.io/ankora-website/science.html">
+  <title>Ankora — Science and validation</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/obsidian.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="science-page">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-package" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5v3"/></symbol>
+    <symbol id="icon-adjust" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h4m4 0h10M3 12h11m4 0h3M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="icon-contacts" viewBox="0 0 24 24"><path d="M3 10 9 7l6 3v7l-6 3-6-3Zm3 2 3-1.6m0-3.4V5m6 5 4-3m-4 10 3 2M19 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 3a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 1v4m0 14v4M1 12h4m14 0h4m-11 0 3 3 5-6"/></symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="icon-windows" viewBox="0 0 24 24"><path d="M2 4 11 3v8H2Zm11-1.3L22 1v10h-9ZM2 13h9v8L2 20Zm11 0h9v10l-9-1.7Z"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="M2 4h20v16H2Zm4 5 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24"><path d="M4 6h6v6l-4 6H3l3-6H4Zm11 0h6v6l-4 6h-3l3-6h-2Z"/></symbol>
+    <symbol id="icon-cpu" viewBox="0 0 24 24"><path d="M5 5h14v14H5zm4 4h6v6H9ZM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></symbol>
+    <symbol id="icon-gpu" viewBox="0 0 24 24"><path d="M2 4v15m0-13h20v12H2m6-8a3 3 0 1 0 .001 6A3 3 0 1 0 8 10Zm9 0a3 3 0 1 0 .001 6A3 3 0 1 0 17 10ZM6 18v2h9v-2"/></symbol>
+  </defs></svg>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="./" aria-label="Ankora home"><img src="assets/mark.svg" alt="" width="35" height="35">Ankora</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden data-js-menu data-i18n="menu">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="./#workbench"><span data-i18n="navWorkbench">Product tour</span></a>
+        <a href="./#features"><span data-i18n="navFeatures">Features</span></a>
+        <a href="./#engines"><span data-i18n="navEngines">Engines</span></a>
+        <a href="science.html" aria-current="page"><span data-i18n="navScience">Science</span></a>
+        <a href="./#resources"><span data-i18n="navGuide">Resources</span></a>
+        <a class="mobile-download" href="./#beta" data-i18n="download">Download</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switch" aria-label="Language" hidden data-js-languages>
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+        <a class="button small" href="./#beta"><svg aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="download">Download</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container science-lead">
+      <a href="./" class="text-link"><svg aria-hidden="true"><use href="#icon-back"/></svg><span data-i18n="back">Back to Ankora</span></a>
+      <h1><span data-i18n="scienceHead">Science behind Ankora</span></h1>
+      <p class="lede"><span data-i18n="scienceLede">See how the beta handles docking and what the benchmarks measure. We report development results separately so you can identify what ships in the installer.</span></p>
+      <div class="row-links">
+        <a href="#control" data-i18n="controlTitle">Method &amp; execution</a>
+        <a href="#engine-specs" data-i18n="navEngines">Engines</a>
+        <a href="#science" data-i18n="scienceTitle">Evidence &amp; limits</a>
+        <a href="#sources" data-i18n="sourcesTitle">Sources</a>
+      </div>
+    </div>
+    <section class="chapter container" aria-labelledby="control-title">
+      <div class="chapter-rail">
+        <span class="chapter-index">01</span>
+        <h2 id="control-title" data-i18n="controlTitle">Method &amp; execution</h2>
+        <p class="rail-note" data-i18n="controlIntro">Review how the downloadable beta records your choices, inputs and results.</p>
+      </div>
+
+      <div class="chapter-body">
+        <div id="control" class="monograph-block">
+          <table class="booktabs">
+            <caption data-i18n="table1Caption">Table 1 · Preparation and analysis</caption>
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col" data-i18n="colPrinciple">Principle</th>
+                <th scope="col" data-i18n="colContract">Behavior in v0.1.0-beta.2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="control-row">
+                <td class="row-num">01</td>
+                <th scope="row" data-i18n="ctrl1Title">Artifact identity</th>
+                <td data-i18n="ctrl1Keep">Imports and derivatives are SHA-256-locked. Changing a receptor, ligand state or box marks dependent results as out of date. Original files stay intact.</td>
+              </tr>
+              <tr class="control-row">
+                <td class="row-num">02</td>
+                <th scope="row" data-i18n="ctrl2Title">Selective chemistry</th>
+                <td data-i18n="ctrl2Keep">Review repairs and exclusions by residue, PROPKA pKa estimates, ligand protonation candidates from Dimorphite-DL and stereocenter assignments.</td>
+              </tr>
+              <tr class="control-row">
+                <td class="row-num">03</td>
+                <th scope="row" data-i18n="ctrl3Title">Separate score scales</th>
+                <td data-i18n="ctrl3Keep">Vina, AutoDock4/GPU and GNINA keep native units. Paired CPU campaigns report Spearman rank agreement. The beta does not pool scores.</td>
+              </tr>
+              <tr class="control-row">
+                <td class="row-num">04</td>
+                <th scope="row" data-i18n="ctrl4Title">In-place crystal RMSD</th>
+                <td data-i18n="ctrl4Keep">Ankora computes symmetry-aware heavy-atom RMSD in the crystal frame without fitting the ligand. It reports both the closest pose and the top-ranked pose.</td>
+              </tr>
+              <tr class="control-row">
+                <td class="row-num">05</td>
+                <th scope="row" data-i18n="ctrl5Title">Record-derived Methods</th>
+                <td data-i18n="ctrl5Keep">The campaign includes failed and unscored entries. Ankora drafts Methods from run records and flags missing information.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure id="screening" class="schematic-plate">
+          <div class="schematic-frame">
+            <img src="assets/library-workflow.svg" width="640" height="620" alt="Schematic of library filtering, explicit selection and independent conformer preparation; illustration only" loading="lazy" data-alt-i18n="filtersAlt">
+          </div>
+          <figcaption class="schematic-caption">
+            <span class="plate-tag" data-i18n="filtersCaption">Figure 2 · Workflow schematic · not a calculated result</span>
+            <dl class="schematic-notes">
+              <div><dt data-i18n="filterTitle">(a) Filter.</dt> <dd data-i18n="filterCopy">Lipinski, Veber, Ghose, Muegge, QED and PAINS/Brenk rules define a recorded selection manifest while keeping the imported library intact.</dd></div>
+              <div><dt data-i18n="chemistryTitle">(b) Conformer.</dt> <dd data-i18n="chemistryCopy">Inspect charge and stereochemistry. Generate 3D structures with ETKDGv3, minimize with MMFF and write PDBQT via Meeko.</dd></div>
+              <div><dt data-i18n="parallelTitle">(c) Parallel budget.</dt> <dd data-i18n="parallelCopy">Bounded multicore preparation and molecule-level progress retain every failure visibly in the campaign record.</dd></div>
+            </dl>
+            <span class="descriptor-inline">SMILES · MW · cLogP · TPSA · QED</span>
+          </figcaption>
+        </figure>
+
+        <div id="engine-specs" class="monograph-block">
+          <table class="booktabs">
+            <caption id="engines-title" data-i18n="table2Caption">Table 2 · Local docking engines</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="colEngine">Engine</th>
+                <th scope="col" data-i18n="colVersion">Version</th>
+                <th scope="col" data-i18n="colPlatform">Platforms &amp; execution</th>
+                <th scope="col" data-i18n="colScale">Native output scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">AutoDock Vina</th>
+                <td class="mono-cell">1.2.7</td>
+                <td data-i18n="vinaCopy">Windows 11 x64 &amp; Linux · bounded multicore CPU docking and screening</td>
+                <td class="mono-cell" data-i18n="vinaScale">Vina kcal/mol</td>
+              </tr>
+              <tr>
+                <th scope="row">AutoDock4</th>
+                <td class="mono-cell">4.2.6</td>
+                <td data-i18n="cpuCopy">Windows 11 x64 &amp; Linux · CPU · reusable AutoGrid4 maps &amp; Spearman comparison</td>
+                <td class="mono-cell" data-i18n="ad4Scale">AD4 kcal/mol · clusters</td>
+              </tr>
+              <tr>
+                <th scope="row">AutoDock-GPU</th>
+                <td class="mono-cell">1.6</td>
+                <td data-i18n="gpuCopy">Windows compatible OpenCL &amp; Linux CUDA 12 (sm_75–sm_120)</td>
+                <td class="mono-cell" data-i18n="adgpuScale">AD4 family · runs</td>
+              </tr>
+              <tr>
+                <th scope="row">GNINA</th>
+                <td class="mono-cell">1.3.3</td>
+                <td data-i18n="gninaCopy">Linux x86_64 RC · CPU &amp; CUDA 12.8 · CUDA refinement &amp; CNN ensembles</td>
+                <td class="mono-cell" data-i18n="gninaScale">CNNscore · CNNaffinity · CNN_VS</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-notes" data-i18n="engineNote">GNINA 1.3.3 is Linux-only and requires the optional offline pack. Vina scores, AutoDock4 energies and GNINA CNN metrics are not interchangeable. GPU runs are not assumed bitwise reproducible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="chapter container" aria-labelledby="science-title">
+      <div class="chapter-rail">
+        <span class="chapter-index">02</span>
+        <h2 id="science-title" data-i18n="scienceTitle">Evidence &amp; limits</h2>
+        <p class="rail-note" data-i18n="scienceIntro">Protocols, near misses, misrankings and unrecovered runs remain in the public record.</p>
+      </div>
+
+      <div class="chapter-body">
+        <div class="monograph-block">
+          <table class="booktabs">
+            <caption data-i18n="table3Caption">Table 3 · Scope of the evidence</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="colRecord">Record</th>
+                <th scope="col" data-i18n="colScope">Scope &amp; disclosed limitations</th>
+                <th scope="col" data-i18n="colStatus">Status</th>
+                <th scope="col" class="link-cell" data-i18n="colSource">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><th colspan="4" data-i18n="sciGroup">Scientific validation records</th></tr>
+              <tr>
+                <th scope="row">SERPINE1<span class="record-id">7AQF / RV2</span></th>
+                <td data-i18n="case1Copy">Frozen retrospective records; ligand-state comparability and historical Vina RMSD verdict have known gaps.</td>
+                <td class="status-cell" data-i18n="case1Status">Frozen with known gaps</td>
+                <td class="link-cell"><a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/validation/reference_cases/SERPINE1_7AQF_RV2.md"><span data-i18n="openRecord">Record</span> ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">PIK3CD<span class="record-id">6OCO / M5V</span></th>
+                <td data-i18n="case2Copy">Vina’s best RMSD was 2.0596 Å. AutoDock4 CPU found a 1.2274 Å pose at rank 5. None of six GPU runs recovered a pose below 2 Å.</td>
+                <td class="status-cell" data-i18n="case2Status">Completed protocol</td>
+                <td class="link-cell"><a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/validation/reference_cases/PIK3CD_6OCO_M5V_RESULTS.md"><span data-i18n="openRecord">Record</span> ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">LIT-PCBA<span class="record-id">11,412</span></th>
+                <td data-i18n="case3Copy">Modest retrospective ranking signal over three targets with Vina. Macro ROC-AUC 0.6645 (95% CI 0.6211–0.7065). All 165 unscored compounds were inactive and tied last, which can favor the ranking.</td>
+                <td class="status-cell" data-i18n="case3Status">Retrospective cohort</td>
+                <td class="link-cell"><a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/validation/LIT_PCBA_VINA_PRIMARY_METRICS_2026-09-28.md"><span data-i18n="openRecord">Record</span> ↗</a></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="group-row"><th colspan="4" data-i18n="engGroup">Platform engineering verification</th></tr>
+              <tr>
+                <th scope="row"><span data-i18n="platformRow">Windows and Linux</span></th>
+                <td data-i18n="case4Copy">Machine-verified capability matrix and smoke records across Windows 11 x64 and Linux WSL2/WSLg; bare-metal Linux workstation Gate D6 remains pending.</td>
+                <td class="status-cell" data-i18n="case4Status">Linux RC · Gate D6 pending</td>
+                <td class="link-cell"><a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/product/PLATFORM_STATUS.md"><span data-i18n="openMatrix">Matrix</span> ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span data-i18n="devBench">v0.2 benchmarks</span></th>
+                <td data-i18n="case5Copy">Comparisons with DockM8 v1.1.1 and AMDockVS v0.14.1 cover a separate LIT-PCBA subset and induced-fit cases. The development version includes flexible side chains, pose checks and consensus ranking. These features are not yet in v0.1.0-beta.2 installers.</td>
+                <td class="status-cell" data-i18n="case5Status">Development build</td>
+                <td class="link-cell"><a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/validation/V02_EXTERNAL_BENCHMARK_VS_AMDOCKVS.md"><span data-i18n="openRecord">Record</span> ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="boundary-statement">
+          <p data-i18n="scienceBoundary">Docking scores are not experimental affinities, and geometric interaction diagrams are not measured affinity or biological activity. These cases do not establish prospective performance or generality across targets.</p>
+          <div class="boundary-links">
+            <a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/validation/VALIDATION_STATUS.md" data-i18n="allEvidence">Scientific validation ↗</a>
+            <a class="mono-link" href="https://github.com/Olascoaga/Ankora/blob/main/docs/product/PLATFORM_STATUS.md" data-i18n="platformStatusLink">Platform support ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter container" id="sources" aria-labelledby="sources-heading">
+      <div class="chapter-rail">
+        <span class="chapter-index">03</span>
+        <h2 id="sources-heading" data-i18n="sourcesTitle">Sources</h2>
+      </div>
+      <div class="chapter-body">
+        <div class="resources">
+          <a href="https://www.rcsb.org/structure/7AQF"><svg aria-hidden="true"><use href="#icon-contacts"/></svg><span data-i18n="origin">Cover model · PDB 7AQF, chain A and crystallographic RV2</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/Olascoaga/Ankora/releases/download/v0.1.0-beta.2/Ankora_0.1.0_linux-sources-companion.zip"><svg aria-hidden="true"><use href="#icon-package"/></svg><span data-i18n="linSourcesLink">Linux companion sources (.zip, 391 MiB)</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/Olascoaga/Ankora/pull/2"><svg aria-hidden="true"><use href="#icon-code"/></svg><span data-i18n="devSource">v0.2 development history (PR #2)</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/Olascoaga/Ankora/blob/main/docs/validation/INDEX.md"><svg aria-hidden="true"><use href="#icon-document"/></svg><span data-i18n="indexLink">All validation reports</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/Olascoaga/Ankora/blob/main/CITATION.cff"><svg aria-hidden="true"><use href="#icon-quote"/></svg><span data-i18n="howToCite">Cite the version you used and each engine in your Methods section</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="assets/content-evidence.json"><svg aria-hidden="true"><use href="#icon-document"/></svg><span data-i18n="provenanceLink">File hashes and release information</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/Olascoaga/Ankora/releases/download/v0.1.0-beta.2/Ankora_0.1.0_x64-sources-companion.zip"><svg aria-hidden="true"><use href="#icon-package"/></svg><span data-i18n="winSourcesLink">Windows companion sources (.zip, 232 MiB)</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <a href="./#beta" class="button primary"><svg aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="requestAccess">Download Ankora</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="container mini-footer"><a href="./">Ankora</a><a href="https://github.com/Olascoaga/Ankora">GitHub ↗</a></footer>
+</body>
+</html>

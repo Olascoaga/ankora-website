@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-25",
+  "reviewed_on": "2026-12-13",
   "upstream_repository": "https://github.com/Olascoaga/Ankora",
   "upstream_commit": "36f1c0e9b11adb579920437d23298472ac948bcf",
   "main_branch_commit": "7bdaaff9b05d81e5a96a537c2de55e39dd7e6fd0",
@@ -47,6 +47,10 @@
       "Ankora_0.1.0_Verifiable_Demo_Case.zip": {
         "size_bytes": 402501,
         "sha256": "7a8681be5fbc5d866f40257d8c558194020b04a689912737233de9141bca3484"
+      },
+      "Ankora_0.1.0_linux-sources-companion.zip": {
+        "size_bytes": 409749819,
+        "sha256": "881889e5151ce2adc16aa8594a2ef2d4c06ab1dbaa06f2282b1087c74745323b"
       }
     }
   },
@@ -195,7 +199,17 @@
     "docs/validation/INDEX.md",
     "docs/validation/reference_cases/SERPINE1_7AQF_RV2.md",
     "docs/validation/reference_cases/PIK3CD_6OCO_M5V_RESULTS.md",
-    "docs/validation/LIT_PCBA_VINA_PRIMARY_METRICS_2026-09-28.md"
+    "docs/validation/LIT_PCBA_VINA_PRIMARY_METRICS_2026-09-28.md",
+    "docs/validation/V02_EXTERNAL_BENCHMARK_VS_AMDOCKVS.md",
+    "docs/product/PLATFORM_STATUS.md"
   ],
-  "scientific_boundary": "Recorded cases do not establish experimental affinity, biological activity, prospective screening performance or cross-target generality. No unfavorable result is omitted to imply universal validation."
+  "scientific_boundary": "Recorded cases do not establish experimental affinity, biological activity, prospective screening performance or cross-target generality. No unfavorable result is omitted to imply universal validation.",
+  "cover": {
+    "file": "assets/7aqf.js",
+    "origin": "PDB 7AQF chain A, deposited CA/O coordinates, secondary structure, RV2 A:401 heavy atoms and chemical component bonds. WebGL illustration only. Not a docking result or a desktop screenshot.",
+    "source_url": "https://www.rcsb.org/structure/7AQF",
+    "source_sha256": "79fd3b96adca6bdbe17ded6e9c693534007ae2cb0538739044788754b7c6faac",
+    "sha256": "6062e02711c6d7b77abc059905d289a97c995b26ddb8789c80a8129c19cfdcf9",
+    "size_bytes": 21945
+  }
 }

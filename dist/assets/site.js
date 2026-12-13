@@ -2,62 +2,137 @@
 document.documentElement.classList.add("js");
 
 const spanish = {
+  restart: "Volver al inicio",
   skip: "Saltar al contenido",
   menu: "Menú",
-  navWorkbench: "El entorno",
-  navMethod: "Método",
-  navScience: "Evidencia",
-  navGuide: "Descargas y guía",
-  source: "Código",
+  navWorkbench: "Recorrido",
+  navFeatures: "Funciones",
+  navEngines: "Motores",
+  navScience: "Ciencia",
+  navGuide: "Recursos",
+  download: "Descargar",
+  tag: "Software de código abierto",
   heroFirst: "Docking molecular.",
   heroSecond: "En tus manos.",
-  heroCopy: "Entorno de escritorio de código abierto para preparación explícita de receptores y quimiotecas, ejecución local en Vina, AutoDock4, AutoDock-GPU y GNINA, y trazabilidad verificada por bytes.",
-  statusLabel: "Estado de distribución",
-  statusValue: "Pre-release offline v0.1.0-beta.2 · Windows 11 x64 y Linux x86_64 RC",
-  scopeLabel: "Modelo de ejecución",
-  scopeValue: "Cálculo local · Código MIT · Paquetes offline",
-  readGuide: "Manual de usuario (PDF, 34 págs.)",
-  requestAccess: "Descargar v0.1.0-beta.2",
-  inspect: "Inspeccionar",
-  prepare: "Preparar",
-  define: "Definir",
-  screen: "Screening",
+  heroCopy: "Prepara tu proteína, evalúa compuestos y explora en 3D cómo se unen. Todo en una sola aplicación, en tu computadora.",
+  requestAccess: "Descargar Ankora",
+  watch: "Ver en acción",
+  available: "Gratis",
+  linSourcesLink: "Fuentes de terceros para Linux (.zip, 391 MiB)",
+  dragTip: "Arrastra para girar",
+  origin: "Modelo de portada · PDB 7AQF, cadena A y RV2 cristalográfico",
+  dragLabel: "Modelo 3D de 7AQF, cadena A con RV2. Arrástralo o usa las flechas para girarlo.",
+  chain: "Cadena A",
+  rotateLabel: "Giro automático",
+  tourTitle: "De la estructura a los resultados",
+  walkthrough: "Manual ilustrado (PDF)",
+  inspect: "Estructura",
+  prepare: "Preparación",
+  define: "Sitio de unión",
+  screen: "Docking",
   redock: "Redocking",
-  review: "Revisar",
+  review: "Interacciones",
   methods: "Métodos",
-  plateModeGroup: "Modo de visualización de la lámina",
-  modeMotion: "Tutorial",
+  plateModeGroup: "Tipo de vista",
+  modeMotion: "Video",
   modeStill: "Captura",
-  enlarge: "Ampliar la captura real",
-  inspectTitle: "Empieza por lo que realmente existe.",
-  inspectDescription: "Abre coordenadas PDB o mmCIF, o recupera estructuras de RCSB o AlphaFold DB. Inspecciona cadenas, aguas, ligandos y defectos antes de crear derivados.",
-  inspectPoint1: "Inspección estructural 3D con Mol*",
-  inspectPoint2: "Coordenadas importadas inmutables",
-  inspectPoint3: "Diagnósticos vinculados al visor",
-  inspectCaveat: "Inspección en solo lectura de 7AQF; los archivos originales nunca se modifican.",
-  walkthrough: "Leer el manual ilustrado de 34 páginas",
+  enlarge: "Ampliar vista",
   stageCaption: "Interfaz real · 7AQF · Inspección de la estructura",
+  inspectTitle: "Explora tu proteína",
+  inspectDescription: "Abre un archivo PDB o mmCIF, o busca una estructura por su identificador. Revisa si faltan átomos y observa el ligando unido en 3D.",
+  prev: "Paso anterior",
+  next: "Siguiente paso",
+  featuresTitle: "Un espacio para cada etapa",
+  feature0: "Una sola instalación",
+  benefit0: "Las herramientas vienen incluidas. Puedes empezar sin configurar Python ni Java.",
+  feature1: "Prepara a tu medida",
+  benefit1: "Elige las cadenas y aguas que quieres conservar. Revisa los átomos faltantes antes del docking.",
+  feature2: "Evalúa una biblioteca",
+  benefit2: "Filtra compuestos, sigue cada cálculo y detecta qué moléculas requieren atención.",
+  feature3: "Explora interacciones",
+  benefit3: "Selecciona un contacto en el diagrama 2D para ubicar el residuo en la estructura 3D.",
+  feature4: "Valida con redocking",
+  benefit4: "Compara las poses con la referencia cristalográfica y consulta el lugar que obtuvo la más cercana.",
+  feature5: "Documenta tu trabajo",
+  benefit5: "Exporta figuras, el complejo proteína-ligando y un borrador de métodos basado en tu cálculo.",
+  enginesTitle: "Elige tu motor",
+  enginesNote: "Cada motor conserva su escala de puntuación. Úsala para explorar poses. La afinidad de unión requiere medición experimental.",
+  scienceLink: "Ver métodos y validación",
+  engine0: "Evalúa un ligando o toda una biblioteca con varios núcleos del procesador.",
+  engine1: "Reutiliza mapas de energía entre ligandos y revisa grupos de poses similares.",
+  engine2: "Ejecuta búsquedas de AutoDock con una tarjeta gráfica compatible.",
+  engine3: "Explora puntuaciones de redes neuronales con el paquete opcional para Linux.",
+  betaTitle: "Descargar Ankora",
+  winNote: "El instalador de Windows no tiene firma digital. Verifica el archivo antes de abrirlo. Si SmartScreen muestra un aviso, sigue la política de seguridad de tu institución.",
+  winDownload: "Descargar .exe",
+  linuxNote: "Versión candidata para Ubuntu 24.04 LTS. Probada en Linux bajo WSL. Falta la verificación en una estación Linux nativa.",
+  debDownload: "Descargar .deb",
+  instructions: "Guía de instalación",
+  checksumsLink: "Verificar descargas",
+  noMac: "No hay versión para macOS.",
+  linuxOptions: "Linux portátil y paquete opcional de GNINA",
+  portable: "Versión portátil para Linux (.tar.zst, 314 MiB)",
+  gninaExtra: "Para usar GNINA 1.3.3 en Linux, guarda ambos archivos en la misma carpeta y selecciona part01 en Tools → Scientific tools → Import offline GNINA pack. CUDA 12.8 requiere un controlador NVIDIA compatible.",
+  partOne: "Parte 1",
+  partTwo: "Parte 2",
+  link0: "Manual ilustrado",
+  detail0: "PDF · 34 páginas",
+  link1: "Ejemplo de 7AQF",
+  detail1: "ZIP · 393 KiB",
+  link2: "Citar Ankora",
+  detail2: "Datos de la cita",
+  link3: "Código fuente",
+  detail3: "GitHub · MIT",
+  faqTitle: "Preguntas frecuentes",
+  faq1: "¿Necesito instalar Python o Java?",
+  answer1: "No. Los instaladores incluyen ambos y las herramientas de preparación y docking. GNINA se descarga por separado en Linux.",
+  faq2: "¿Mis datos salen de mi computadora?",
+  answer2: "La preparación y el docking se ejecutan en tu equipo, sin telemetría ni cargas automáticas. Buscar una estructura en RCSB o AlphaFold DB requiere conexión a internet.",
+  faq3: "¿Necesito una tarjeta gráfica dedicada?",
+  answer3: "Vina y AutoDock4 calculan con el procesador. Para usar la GPU necesitas el controlador de tu tarjeta. AutoDock-GPU utiliza OpenCL en Windows y CUDA en Linux.",
+  faq4: "¿Ankora es gratis?",
+  answer4: "Sí. El código de Ankora tiene licencia MIT. Las herramientas de terceros conservan sus propias licencias. Cita la versión y las herramientas que uses en tu investigación.",
+  footerCopy: "Docking molecular, con el científico al mando.",
+  orcid: "ORCID 0009-0008-5522-7938",
+  license: "Licencia MIT",
+  reportIssue: "Reportar un problema",
+  contact: "Contacto",
+  visitorsTitle: "Visitas a la web",
+  visitorSummary: "Flag Counter estima las visitas por país. Al cargar el mapa, el proveedor recibe tu dirección IP y datos del navegador.",
+  visitorPrivacyTitle: "Acerca de la privacidad de las visitas",
+  visitorsCopy: "El mapa estima visitas por país desde el 13 de octubre de 2026. No incluye las anteriores. El proveedor cuenta las cargas de la imagen y descuenta repeticiones diarias. Incluye verificaciones de la página y no mide descargas ni usuarios de Ankora.",
+  visitorPrivacyCopy: "Cargar esta imagen envía tu IP e información del navegador a Flag Counter (Boardhost) para estimar el país sin GPS. Su política describe ausencia de cookies en el widget, sin registro de IP originales y un hash temporal derivado de la IP para deduplicación diaria; sus páginas externas de estadísticas pueden contener publicidad y cookies. Las VPN, bloqueadores y cachés afectan los conteos, y el contador no recibe datos científicos de Ankora.",
+  visitorPrivacyLink: "Leer política de privacidad del proveedor ↗",
+  visitorUnavailable: "No se pudo cargar el mapa de visitas. Tu navegador puede bloquearlo o el proveedor puede no estar disponible. Aún puedes abrir sus estadísticas abajo.",
+  visitorStatistics: "Abrir estadísticas completas de visitas ↗",
+  actualScreenshot: "Interfaz real de Ankora",
+  close: "Cerrar · Esc",
+  back: "Volver a Ankora",
+  scienceHead: "La ciencia de Ankora",
+  scienceLede: "Consulta cómo funciona el docking en la beta y qué miden las pruebas. Los resultados de la versión en desarrollo se presentan por separado para que sepas qué incluye el instalador.",
   controlTitle: "Método y ejecución",
-  controlIntro: "El trabajo mecánico se automatiza; las decisiones químicas y las escalas permanecen explícitas.",
-  table1Caption: "Tabla 1 · Contrato científico explícito",
-  colPrinciple: "Garantía",
-  colContract: "Contrato Ankora (frente a atajos silenciosos de caja negra)",
-  ctrl1Title: "Identidad de artefactos",
-  ctrl1Keep: "Cada importación y derivado queda bloqueado con SHA-256; editar un receptor, estado químico o caja marca como obsoletos los resultados dependientes sin sobrescribir archivos.",
+  scienceTitle: "Evidencia y límites",
+  sourcesTitle: "Fuentes",
+  controlIntro: "Consulta cómo registra la beta tus decisiones, datos de entrada y resultados.",
+  table1Caption: "Tabla 1 · Preparación y análisis",
+  colPrinciple: "Principio",
+  colContract: "Comportamiento en v0.1.0-beta.2",
+  ctrl1Title: "Integridad de los archivos",
+  ctrl1Keep: "Ankora registra la huella SHA-256 de cada archivo. Al cambiar el receptor, el estado químico o la caja, marca los resultados afectados como desactualizados y conserva los originales.",
   ctrl2Title: "Química selectiva",
-  ctrl2Keep: "Reparación o exclusión por residuo, revisión PROPKA de pKa, candidatos de protonación Dimorphite-DL y elección explícita de estereocentros en lugar de reconstrucción silenciosa.",
+  ctrl2Keep: "Revisa las reparaciones y exclusiones por residuo, las estimaciones de pKa de PROPKA, los estados de protonación de Dimorphite-DL y la elección de estereocentros.",
   ctrl3Title: "Escalas separadas",
-  ctrl3Keep: "Vina, AutoDock4/GPU y GNINA conservan sus unidades nativas sin puntuación consenso; campañas CPU pareadas reportan correlación de Spearman sin caída silenciosa desde GPU.",
+  ctrl3Keep: "Vina, AutoDock4/GPU y GNINA conservan sus unidades. Las campañas pareadas de CPU se comparan con la correlación de Spearman. La beta no combina puntuaciones.",
   ctrl4Title: "RMSD cristalográfico in-place",
-  ctrl4Keep: "La validación calcula el RMSD de átomos pesados con simetría en el marco cristalográfico — nunca superponiendo poses — separando muestreo geométrico y ranking Top-1.",
-  ctrl5Title: "Methods derivados del registro",
-  ctrl5Keep: "El screening conserva entradas fallidas y sin puntuación en el censo y redacta Methods desde registros verificados con huecos explícitos cuando faltan datos.",
+  ctrl4Keep: "El RMSD de átomos pesados considera la simetría y se calcula en el marco cristalográfico sin superponer las poses. Se evalúan por separado la pose más cercana y la mejor puntuada.",
+  ctrl5Title: "Métodos de la campaña",
+  ctrl5Keep: "La campaña conserva los compuestos fallidos y sin puntuación. Ankora redacta los métodos a partir de los registros y señala los datos ausentes.",
   filtersAlt: "Esquema del filtrado, selección explícita y preparación independiente de confórmeros; no es un resultado calculado",
-  filtersCaption: "Figura 2 · Esquema del flujo · no es un resultado calculado",
+  filtersCaption: "Esquema ilustrativo del flujo de trabajo",
   filterTitle: "(a) Filtrado.",
-  filterCopy: "Reglas Lipinski, Veber, Ghose, Muegge, QED y alertas PAINS/Brenk definen un manifiesto registrado sin alterar la quimioteca original.",
+  filterCopy: "Reglas Lipinski, Veber, Ghose, Muegge, QED y alertas PAINS/Brenk definen un manifiesto registrado sin alterar la biblioteca original.",
   chemistryTitle: "(b) Confórmero.",
-  chemistryCopy: "Inspecciona masa, carga y estereoquímica; genera coordenadas 3D ETKDGv3, minimiza con MMFF y escribe PDBQT mediante Meeko.",
+  chemistryCopy: "Revisa la carga y la estereoquímica. Genera estructuras 3D con ETKDGv3, minimiza con MMFF y escribe el PDBQT con Meeko.",
   parallelTitle: "(c) Presupuesto paralelo.",
   parallelCopy: "Preparación multinúcleo acotada y seguimiento por molécula mantienen cada fallo visible en el registro de la campaña.",
   table2Caption: "Tabla 2 · Motores locales de docking",
@@ -73,78 +148,37 @@ const spanish = {
   adgpuScale: "Familia AD4 · ejecuciones",
   gninaCopy: "Linux x86_64 RC · CPU y CUDA 12.8 · refinamiento CUDA y ensambles CNN",
   gninaScale: "CNNscore · CNNaffinity · CNN_VS",
-  engineNote: "GNINA 1.3.3 está disponible solo en Linux (paquete offline CUDA 12.8 opcional en 1 clic; pospuesto en Windows). Las puntuaciones Vina, energías AutoDock4 y métricas CNN de GNINA no son intercambiables. No se presupone reproducibilidad bit a bit en GPU.",
-  scienceTitle: "Evidencia y límites",
-  scienceIntro: "Protocolos, resultados cercanos al umbral, mal ranking y fallos permanecen en el registro público.",
-  table3Caption: "Tabla 3 · Registros científicos y de plataforma congelados",
+  engineNote: "GNINA 1.3.3 solo está disponible en Linux con el paquete opcional. Las puntuaciones de Vina, las energías de AutoDock4 y las métricas de GNINA no son intercambiables. En GPU los resultados pueden variar entre ejecuciones.",
+  scienceIntro: "Los informes públicos incluyen los protocolos, los resultados cercanos al umbral y los fallos de muestreo y clasificación.",
+  table3Caption: "Tabla 3 · Alcance de la evidencia",
   colRecord: "Registro",
   colScope: "Alcance y limitaciones declaradas",
   colStatus: "Estado",
   colSource: "Fuente",
   sciGroup: "Registros de validación científica",
-  engGroup: "Verificación de ingeniería de plataforma",
-  case1Copy: "Registros retrospectivos congelados; se declaran los límites de comparabilidad del estado químico y del veredicto RMSD histórico en Vina.",
+  case1Copy: "Los estados químicos de los ligandos no son directamente comparables. Hay datos incompletos del RMSD histórico de Vina.",
   case1Status: "Congelado, con límites conocidos",
-  case2Copy: "Linaje receptor/ligando prerregistrado que conserva resultados cercanos al umbral y no recuperación GPU junto a recuperación y mal ranking en CPU.",
+  openRecord: "Registro",
+  case2Copy: "El mejor RMSD de Vina fue 2.0596 Å. AutoDock4 en CPU encontró una pose de 1.2274 Å en quinto lugar. Ninguna de las seis corridas en GPU recuperó una pose por debajo de 2 Å.",
   case2Status: "Protocolo completado",
-  case3Copy: "Cohorte primaria Vina en tres blancos. Señal retrospectiva modesta de ranking, con incertidumbre bootstrap y los 165 compuestos sin puntuación conservados.",
+  case3Copy: "Señal retrospectiva modesta con Vina en tres blancos. ROC-AUC macro de 0.6645 (IC 95 % de 0.6211 a 0.7065). Los 165 compuestos sin puntuación eran inactivos y empataron al final, lo que puede favorecer el ranking.",
   case3Status: "Cohorte retrospectiva",
+  engGroup: "Verificación de ingeniería de plataforma",
+  platformRow: "Windows y Linux",
   case4Copy: "Matriz de capacidades y pruebas automatizadas en Windows 11 x64 y Linux WSL2/WSLg; la estación Linux física sin WSL (Gate D6) sigue pendiente.",
   case4Status: "Linux RC · Gate D6 pendiente",
-  case5Copy: "Integrado en main (CI Dual-OS en verde): flexibilidad explícita de ligando y FlexRes, calibración y --score_only, PoseBusters + tensión MMFF94s, reglas ProLIF, consenso PC-Q/PC-ECR/PC-L2, expansión hit-to-analog (ADR-033), Export v5/v6, benchmarks ADR-031 multi-objetivo LIT-PCBA y FlexRes induced-fit frente a DockM8 v1.1.1 y AMDockVS v0.14.1 (resultados positivos, nulos, mixtos y de velocidad publicados íntegros) e instaladores offline .exe/.deb/.tar.zst recompilados (<= 815 KiB delta ADR-031, D4 Linux aprobado; M7 diferido); aún no en v0.1.0-beta.2.",
-  case5Status: "Integrado en main · sigue Gate D6",
-  openRecord: "Registro",
   openMatrix: "Matriz",
-  scienceBoundary: "Las puntuaciones de docking no son afinidades experimentales y los diagramas geométricos no son afinidad medida ni actividad biológica. Estos casos no establecen rendimiento prospectivo ni generalidad entre blancos.",
-  allEvidence: "Leer VALIDATION_STATUS.md ↗",
-  platformStatusLink: "Leer PLATFORM_STATUS.md ↗",
-  betaTitle: "Para trabajo real.\nProbado con cuidado.",
-  resourcesIntro: "Manual ilustrado de 34 páginas, 130 registros indexados y código MIT.",
-  betaEyebrow: "Descargas offline · v0.1.0-beta.2",
-  betaCopy: "Descarga los paquetes offline autocontenidos compilados desde el commit unificado 36f1c0e9b11a para Windows 11 x64 y Linux x86_64 (release candidate para Ubuntu 24.04 LTS, pendiente de Gate D6 físico).",
-  winDownload: "Windows 11 x64 (.exe · 407 MiB)",
-  debDownload: "Ubuntu / Debian (.deb · 272 MiB)",
-  winLedgerTitle: "Windows 11 x64 · instalador offline por usuario",
-  winSourcesLink: "Fuentes de terceros (.zip, 232 MiB)",
-  linLedgerTitle: "Linux x86_64 RC · portable y GNINA 1.3.3 CUDA 12.8",
-  tarDownload: ".tar.zst sin sudo (314 MiB)",
-  gninaPackLabel: "Pack GNINA en 1 clic:",
-  demoCaseLink: "Demo verificable 7AQF (.zip, 393 KiB)",
-  checksumsLink: "SHA256SUMS.txt",
-  releaseNotesLink: "Guía de instalación y los 13 archivos",
-  betaNote: "El instalador de Windows no tiene firma digital (SmartScreen mostrará un aviso al abrirlo por primera vez; verifica antes el SHA-256). Sigue la política de software de tu institución y no desactives la seguridad del sistema. Los controladores GPU dependen del fabricante. macOS no está soportado.",
-  resourcesEyebrow: "Referencias primarias",
-  pdfTitle: "Manual ilustrado de usuario de Ankora (PDF) ↗",
-  pdfCopy: "34 páginas, 20 figuras reales en Windows Obsidian y Linux GNINA 1.3.3 con precauciones explícitas.",
-  repoTitle: "Repositorio de código Olascoaga/Ankora ↗",
-  repoCopy: "Licencia MIT · 29 decisiones de arquitectura (ADR) · contratos de trazabilidad y CI en Windows/Linux.",
-  citationTitle: "Metadatos de citación (CITATION.cff) ↗",
-  citationCopy: "Cita la versión o commit exacto (ORCID 0009-0008-5522-7938) junto con cada motor registrado en Methods.",
-  v02BranchTitle: "Hito v0.2 integrado en main (PR #2) ↗",
-  v02BranchCopy: "ADR-030–033 · M0–M6.5, benchmarks externos LIT-PCBA (3 blancos) y FlexRes induced-fit frente a DockM8 v1.1.1 y AMDockVS v0.14.1 e instaladores offline .exe/.deb/.tar.zst recompilados (<= 815 KiB delta, D4 y CI Dual-OS aprobados) integrados en main (aún no publicado como release v0.2.0; sigue Gate D6).",
-  faq1: "¿Necesito instalar Python, Java o toolkits CUDA?",
-  answer1: "No para los paquetes offline. El instalador beta de Windows 11 y los paquetes release candidate de Linux x86_64 (.deb y .tar.zst en espacio de usuario) incluyen Python privado, Java 21, herramientas de preparación, Vina, AutoDock4, AutoDock-GPU y P2Rank. En Linux, GNINA 1.3.3 y sus 17 bibliotecas CUDA 12.8 / cuDNN 9 se importan en un clic desde un archivo offline sin sudo; solo se requiere el controlador NVIDIA del sistema para usar GPU.",
-  faq2: "¿Mi investigación sale de mi computadora?",
-  answer2: "La preparación y el docking se ejecutan localmente. Ankora no tiene telemetría ni subidas automáticas a la nube. Obtener una estructura de RCSB o AlphaFold es una acción de red explícita. Por separado, esta web utiliza un contador de visitas externo, explicado al pie; no recibe datos científicos de la aplicación.",
-  faq3: "¿Cuál es el estado de Windows 11, Linux y macOS?",
-  answer3: "Windows 11 x64 es la plataforma principal de escritorio en esta pre-release (instalador offline sin firma digital). Linux x86_64 es un release candidate funcionalmente completo integrado en main, verificado en limpio sobre WSL2/WSLg con ejecuciones CUDA reales en RTX 5050, y aguarda la atestación en una estación Linux física sin WSL (Gate D6) antes de declarar soporte oficial completo. macOS no está soportado.",
-  faq4: "¿Qué significa código abierto aquí?",
-  answer4: "El código de Ankora está disponible bajo licencia MIT. Los componentes de terceros incluidos conservan sus propias licencias, avisos y obligaciones de código fuente. Cita el software y las herramientas usados al publicar investigación.",
-  footerCopy: "Docking molecular, con el científico al mando.",
-  orcid: "ORCID 0009-0008-5522-7938",
-  license: "Licencia MIT",
-  colophonSystem: "Compuesto con tipografías locales del sistema. Cero scripts o fuentes de terceros; solo la imagen del contador declarada en este pie realiza una petición externa.",
-  reportIssue: "Reportar un problema",
-  contact: "Contacto",
-  visitorsTitle: "Visitas al sitio · imagen de terceros",
-  visitorsCopy: "Visitas y países aproximados proporcionados por Flag Counter desde el 13 de octubre de 2026; no incluye visitas anteriores. Las vistas cuentan cargas de la imagen con deduplicación diaria — incluye comprobaciones de configuración; no son descargas, usuarios de Ankora ni ubicaciones exactas.",
-  visitorPrivacyTitle: "Acerca de la privacidad de las visitas",
-  visitorPrivacyCopy: "Cargar esta imagen envía tu IP e información del navegador a Flag Counter (Boardhost) para estimar el país sin GPS. Su política describe ausencia de cookies en el widget, sin registro de IP originales y un hash temporal derivado de la IP para deduplicación diaria; sus páginas externas de estadísticas pueden contener publicidad y cookies. Las VPN, bloqueadores y cachés afectan los conteos, y el contador no recibe datos científicos de Ankora.",
-  visitorPrivacyLink: "Leer política de privacidad del proveedor ↗",
-  visitorStatistics: "Abrir estadísticas completas de visitas ↗",
-  visitorUnavailable: "No se pudo cargar el mapa de visitas. Tu navegador puede bloquearlo o el proveedor puede no estar disponible. Aún puedes abrir sus estadísticas abajo.",
-  actualScreenshot: "Interfaz real de Ankora",
-  close: "Cerrar · Esc",
+  devBench: "Evaluación de v0.2",
+  case5Copy: "Las comparaciones con DockM8 v1.1.1 y AMDockVS v0.14.1 cubren un subconjunto distinto de LIT-PCBA y casos de ajuste inducido. La versión en desarrollo incluye cadenas laterales flexibles, controles de poses y consenso de rankings. Estas funciones aún no están en los instaladores v0.1.0-beta.2.",
+  case5Status: "En desarrollo",
+  scienceBoundary: "Las puntuaciones y los diagramas de contactos no demuestran afinidad ni actividad biológica. Estos ensayos retrospectivos no permiten generalizar los resultados a otros blancos o compuestos nuevos.",
+  allEvidence: "Validación científica ↗",
+  platformStatusLink: "Sistemas compatibles ↗",
+  devSource: "Historial de desarrollo de v0.2 (PR #2)",
+  indexLink: "Todos los informes de validación",
+  howToCite: "Cita la versión que usaste y cada motor en la sección de métodos",
+  provenanceLink: "Huellas digitales de archivos y datos de versión",
+  winSourcesLink: "Fuentes de terceros para Windows (.zip, 232 MiB)",
 };
 
 function originalText(node) {
@@ -156,6 +190,7 @@ function originalText(node) {
 }
 
 const english = Object.fromEntries([...document.querySelectorAll("[data-i18n]")].map(node => [node.dataset.i18n, originalText(node)]));
+english.restart = "First step";
 for (const node of document.querySelectorAll("[data-alt-i18n]")) english[node.dataset.altI18n] = node.alt;
 for (const node of document.querySelectorAll("[data-label-i18n]")) english[node.dataset.labelI18n] ??= node.getAttribute("aria-label");
 
@@ -178,22 +213,18 @@ const stages = {
       en: "Recorded Ankora Structure workspace walkthrough orbiting 7AQF and focusing co-crystallized ligand RV2 A:401",
       es: "Grabación real del espacio Structure en Ankora orbitando 7AQF y enfocando el ligando cocristalizado RV2 A:401",
     },
-    en: [
-      "Start with what is actually there.",
-      "Open PDB or mmCIF coordinates, or retrieve structures from RCSB or AlphaFold DB. Inspect chains, waters, ligands and defects before creating derivatives.",
-      ["Mol* 3D structural inspection", "Immutable imported coordinates", "Viewer-linked defect diagnostics"],
-      "Actual interface · 7AQF · Structure inspection",
-      "Actual Ankora Structure workspace inspecting the deposited 7AQF structure",
-      "Read-only 7AQF inspection; original files are never modified in place.",
-    ],
-    es: [
-      spanish.inspectTitle,
-      spanish.inspectDescription,
-      [spanish.inspectPoint1, spanish.inspectPoint2, spanish.inspectPoint3],
-      spanish.stageCaption,
-      "Interfaz real de Ankora: inspección de la estructura depositada 7AQF",
-      spanish.inspectCaveat,
-    ],
+    en: {
+      title: "Explore your protein",
+      description: "Open a PDB or mmCIF file, or find a structure by ID. Check for missing atoms and inspect the bound ligand in 3D.",
+      caption: "Actual interface · 7AQF · Structure inspection",
+      alt: "Actual Ankora Structure workspace inspecting the deposited 7AQF structure",
+    },
+    es: {
+      title: "Explora tu proteína",
+      description: "Abre un archivo PDB o mmCIF, o busca una estructura por su identificador. Revisa si faltan átomos y observa el ligando unido en 3D.",
+      caption: spanish.stageCaption,
+      alt: "Interfaz real de Ankora: inspección de la estructura depositada 7AQF",
+    },
   },
   prepare: {
     image: "receptor.jpg",
@@ -213,22 +244,18 @@ const stages = {
       en: "Recorded Ankora Receptor workspace walkthrough showing structural observations, PROPKA states and prepared/original 3D overlay",
       es: "Grabación real del espacio Receptor en Ankora mostrando observaciones estructurales, estados PROPKA y superposición 3D",
     },
-    en: [
-      "Chemistry deserves an explicit decision.",
-      "Choose chains, waters, terminal OXT policy and per-residue actions explicitly. Review PROPKA protonation proposals and record every preparation stage.",
-      ["Selective repair, never silent loop fabrication", "PDB2PQR / PROPKA titratable-state review", "Meeko docking-ready receptor PDBQT"],
-      "Actual interface · 7AQF · Explicit receptor preparation",
-      "Actual Ankora receptor workspace with structural observations and preparation decisions",
-      "Upstream receptor changes automatically mark dependent docking runs stale.",
-    ],
-    es: [
-      "La química merece una decisión explícita.",
-      "Elige cadenas, aguas, política de OXT terminal y acciones por residuo de forma explícita. Revisa propuestas PROPKA y registra cada etapa.",
-      ["Reparación selectiva, sin fabricar lazos en silencio", "Revisión de estados titulables PDB2PQR / PROPKA", "Receptor PDBQT listo para docking con Meeko"],
-      "Interfaz real · 7AQF · Preparación explícita del receptor",
-      "Interfaz real de Ankora: observaciones estructurales y decisiones de preparación del receptor",
-      "Cualquier cambio en el receptor marca como obsoletos los resultados dependientes.",
-    ],
+    en: {
+      title: "Prepare the receptor",
+      description: "Select chains, keep or remove water molecules and review suggested repairs. Compare the prepared receptor with the original.",
+      caption: "Actual interface · 7AQF · Explicit receptor preparation",
+      alt: "Actual Ankora receptor workspace with structural observations and preparation decisions",
+    },
+    es: {
+      title: "Prepara el receptor",
+      description: "Elige las cadenas, decide qué moléculas de agua conservar y revisa las reparaciones sugeridas. Compara el receptor preparado con el original.",
+      caption: "Interfaz real · 7AQF · Preparación explícita del receptor",
+      alt: "Interfaz real de Ankora: observaciones estructurales y decisiones de preparación del receptor",
+    },
   },
   define: {
     image: "binding-site.jpg",
@@ -248,22 +275,18 @@ const stages = {
       en: "Recorded Ankora Binding site walkthrough generating and orbiting an 8,289.6 cubic angstrom search box around RV2 A:401",
       es: "Grabación real del espacio Binding site en Ankora generando y orbitando la caja de búsqueda alrededor de RV2 A:401",
     },
-    en: [
-      "Make the search space visible.",
-      "Define a docking box from a co-crystallized ligand, selected residues, full protein, manual coordinates or P2Rank pockets. Translate, resize and lock it.",
-      ["Interactive 3D box translation and resizing", "Explicit X/Y/Z center, size and Å³ volume", "Recorded nearby pocket residues"],
-      "Actual interface · 7AQF · Editable binding-site box",
-      "Actual Ankora binding-site workspace with a visible orange search box and explicit coordinates",
-      "Non-persistent RV2 A:401 preview box with 5 Å padding on 7AQF.",
-    ],
-    es: [
-      "Haz visible el espacio de búsqueda.",
-      "Define la caja desde un ligando cocristalizado, residuos seleccionados, proteína completa, coordenadas manuales o cavidades P2Rank. Ajústala y confírmala.",
-      ["Traslación y ajuste 3D de la caja en vivo", "Centro X/Y/Z, dimensiones y volumen en Å³", "Residuos cercanos del bolsillo registrados"],
-      "Interfaz real · 7AQF · Caja de búsqueda editable",
-      "Interfaz real de Ankora: caja de búsqueda naranja y coordenadas explícitas del sitio de unión",
-      "Vista previa RV2 A:401 con margen de 5 Å sobre la estructura 7AQF.",
-    ],
+    en: {
+      title: "Choose where to dock",
+      description: "Start with a known ligand or select residues. Move and resize the search box directly on the 3D structure.",
+      caption: "Actual interface · 7AQF · Editable binding-site box",
+      alt: "Actual Ankora binding-site workspace with a visible orange search box and explicit coordinates",
+    },
+    es: {
+      title: "Define el sitio de unión",
+      description: "Parte de un ligando conocido o selecciona residuos. Mueve y ajusta la caja de búsqueda sobre la estructura 3D.",
+      caption: "Interfaz real · 7AQF · Caja de búsqueda editable",
+      alt: "Interfaz real de Ankora: caja de búsqueda naranja y coordenadas explícitas del sitio de unión",
+    },
   },
   screen: {
     image: "gnina-screening.png",
@@ -283,22 +306,18 @@ const stages = {
       en: "Recorded Ankora Docking walkthrough running AutoDock Vina 1.2.7 on 7AQF/RV2, toggling poses in 3D and inspecting the reproducible CLI command",
       es: "Grabación real del espacio Docking en Ankora ejecutando AutoDock Vina 1.2.7 sobre 7AQF/RV2, alternando poses en 3D y mostrando el comando CLI",
     },
-    en: [
-      "Screen without merging score scales.",
-      "Run multi-ligand campaigns with Vina, AutoDock4, AutoDock-GPU or Linux GNINA 1.3.3. Inspect CNNscore, CNNaffinity (pK), CNN_VS and kcal/mol in separate columns.",
-      ["Linux RC: GNINA 1.3.3 CPU & CUDA 12.8", "CNN_VS hit ranking & built-in CNN ensembles", "Per-ligand failures and GPU evidence retained"],
-      "Actual Linux WSLg interface · GNINA 1.3.3 CUDA screening on 1HSG",
-      "Actual Ankora Linux WSLg interface showing an 11-compound GNINA 1.3.3 CUDA screening campaign on 1HSG with separate CNN and energy columns",
-      "Captured in Linux WSL2/WSLg (RTX 5050); bare-metal Linux Gate D6 remains pending.",
-    ],
-    es: [
-      "Ejecuta campañas sin mezclar escalas.",
-      "Lanza campañas multiligando con Vina, AutoDock4, AutoDock-GPU o GNINA 1.3.3 en Linux. Inspecciona CNNscore, CNNaffinity (pK), CNN_VS y kcal/mol por separado.",
-      ["Linux RC: GNINA 1.3.3 en CPU y CUDA 12.8", "Priorización por CNN_VS y ensambles CNN", "Fallos por molécula y evidencia GPU conservados"],
-      "Interfaz real en Linux WSLg · Screening CUDA con GNINA 1.3.3 sobre 1HSG",
-      "Interfaz real de Ankora en Linux WSLg mostrando una campaña CUDA de 11 compuestos con GNINA 1.3.3 sobre 1HSG y columnas CNN y de energía separadas",
-      "Captura en Linux WSL2/WSLg (RTX 5050); el Gate D6 en estación física sigue pendiente.",
-    ],
+    en: {
+      title: "Run a docking experiment",
+      description: "Choose a single ligand or a library. Follow the calculation, check individual scores and inspect the poses each engine returns.",
+      caption: "Actual Linux WSLg interface · GNINA 1.3.3 CUDA screening on 1HSG",
+      alt: "Actual Ankora Linux WSLg interface showing an 11-compound GNINA 1.3.3 CUDA screening campaign on 1HSG with separate CNN and energy columns",
+    },
+    es: {
+      title: "Ejecuta el docking",
+      description: "Elige un ligando o una biblioteca. Sigue el cálculo, consulta las puntuaciones y examina las poses que devuelve cada motor.",
+      caption: "Interfaz real en Linux WSLg · Screening CUDA con GNINA 1.3.3 sobre 1HSG",
+      alt: "Interfaz real de Ankora en Linux WSLg mostrando una campaña CUDA de 11 compuestos con GNINA 1.3.3 sobre 1HSG y columnas CNN y de energía separadas",
+    },
   },
   redock: {
     image: "redocking.jpg",
@@ -318,22 +337,18 @@ const stages = {
       en: "Recorded Ankora Validation walkthrough inspecting separate Sampling and Ranking verdicts and in-place heavy-atom RMSD per pose",
       es: "Grabación real del espacio Validation en Ankora inspeccionando veredictos separados de Sampling y Ranking y RMSD in-place por pose",
     },
-    en: [
-      "Judge sampling separately from ranking.",
-      "Evaluate single-ligand runs against an immutable crystallographic reference using symmetry-aware in-place heavy-atom RMSD — never pose superposition.",
-      ["In-place heavy-atom RMSD (RDKit symmetry)", "Separate Sampling vs Ranking verdicts", "Top-1, Top-5 and best-overall pose tracking"],
-      "Actual interface · 7AQF · Redocking (Sampling passed, Ranking failed)",
-      "Actual Ankora Validation workspace reopening SERPINE1 7AQF/RV2 AutoDock 4.2.6 redocking with Sampling Passed at 0.454 Å and Ranking Failed at 3.139 Å",
-      "SERPINE1 7AQF/RV2 AutoDock 4.2.6: geometric recovery 0.454 Å vs top-1 misranking 3.139 Å.",
-    ],
-    es: [
-      "Evalúa muestreo y ranking por separado.",
-      "Compara ejecuciones frente a una referencia cristalográfica inmutable mediante RMSD in-place de átomos pesados con simetría, sin superponer poses.",
-      ["RMSD in-place con simetría molecular RDKit", "Veredictos separados de Sampling y Ranking", "Seguimiento de Top-1, Top-5 y mejor pose"],
-      "Interfaz real · 7AQF · Redocking (Sampling aprobado, Ranking fallido)",
-      "Interfaz real de Ankora mostrando la validación por redocking de SERPINE1 7AQF/RV2 en AutoDock 4.2.6 con Sampling aprobado a 0.454 Å y Ranking fallido a 3.139 Å",
-      "SERPINE1 7AQF/RV2 AutoDock 4.2.6: recuperación 0.454 Å frente a mal ranking Top-1 de 3.139 Å.",
-    ],
+    en: {
+      title: "Compare with the crystal",
+      description: "Did the engine find a pose close to the crystal structure? Did it rank that pose first? Redocking lets you check both.",
+      caption: "Actual interface · 7AQF · Redocking (Sampling passed, Ranking failed)",
+      alt: "Actual Ankora Validation workspace reopening SERPINE1 7AQF/RV2 AutoDock 4.2.6 redocking with Sampling Passed at 0.454 Å and Ranking Failed at 3.139 Å",
+    },
+    es: {
+      title: "Compara con el cristal",
+      description: "¿Encontró el motor una pose cercana a la cristalográfica? ¿La colocó en primer lugar? El redocking te permite comprobar ambas cosas.",
+      caption: "Interfaz real · 7AQF · Redocking (Sampling aprobado, Ranking fallido)",
+      alt: "Interfaz real de Ankora mostrando la validación por redocking de SERPINE1 7AQF/RV2 en AutoDock 4.2.6 con Sampling aprobado a 0.454 Å y Ranking fallido a 3.139 Å",
+    },
   },
   review: {
     image: "pose-review.jpg",
@@ -353,22 +368,18 @@ const stages = {
       en: "Recorded Ankora Results walkthrough linking the 3D pocket pose with the 2D ProLIF 2.2.1 skeletal interaction diagram and residue focus",
       es: "Grabación real del espacio Results en Ankora vinculando la pose 3D del bolsillo con el diagrama 2D de interacciones ProLIF 2.2.1",
     },
-    en: [
-      "Read geometry, not just a score.",
-      "Open an exact preserved pose from any engine. Link the 3D receptor to a skeletal 2D diagram and contact table, then export figures and hash-verified PDB complexes.",
-      ["Exact-pose ProLIF 2.2.1 geometric contacts", "Linked 2D diagram and 3D residue focus", "Publication SVG/PNG/TIFF/PDF and complex PDB"],
-      "Actual interface · 7AQF · Exact-pose interaction review",
-      "Actual Ankora exact-pose review with linked 3D view and skeletal 2D interaction diagram",
-      "Geometric contacts, not measured affinity or biological proof.",
-    ],
-    es: [
-      "Lee la geometría, no solo una puntuación.",
-      "Abre una pose exacta conservada de cualquier motor. Vincula el receptor 3D con el diagrama 2D y su tabla atómica; exporta figuras y complejos PDB verificados.",
-      ["Contactos geométricos ProLIF 2.2.1 por pose", "Diagrama 2D y enfoque de residuos 3D vinculados", "Figuras SVG/PNG/TIFF/PDF y complejos PDB"],
-      "Interfaz real · 7AQF · Revisión de interacciones de una pose exacta",
-      "Interfaz real de Ankora: revisión de una pose con visor 3D y diagrama de interacciones 2D vinculados",
-      "Contactos geométricos, no afinidad medida ni prueba de actividad biológica.",
-    ],
+    en: {
+      title: "Explore a binding pose",
+      description: "Select a contact in the 2D diagram to find the residue in 3D. Save the figure or export the complex as a PDB file.",
+      caption: "Actual interface · 7AQF · Exact-pose interaction review",
+      alt: "Actual Ankora exact-pose review with linked 3D view and skeletal 2D interaction diagram",
+    },
+    es: {
+      title: "Examina una pose",
+      description: "Selecciona un contacto del diagrama 2D para ver el residuo en 3D. Guarda la figura o exporta el complejo en formato PDB.",
+      caption: "Interfaz real · 7AQF · Revisión de interacciones de una pose exacta",
+      alt: "Interfaz real de Ankora: revisión de una pose con visor 3D y diagrama de interacciones 2D vinculados",
+    },
   },
   methods: {
     image: "methods.jpg",
@@ -388,30 +399,36 @@ const stages = {
       en: "Recorded Ankora Export walkthrough reviewing Export v4 bundle options and scrolling the zero-gap record-derived Methods section",
       es: "Grabación real del espacio Export en Ankora revisando opciones de Export v4 y la sección Methods derivada de registros",
     },
-    en: [
-      "Export methods derived from real records.",
-      "Generate structured Methods prose and Crossref-verified citations directly from immutable SHA-256 artifacts, exact box coordinates and recorded tool versions.",
-      ["Byte- and hash-verified lineage reporting", "Explicit [not recorded] gaps instead of guessing", "Portable Export v4 ZIP bundles with verifier"],
-      "Actual interface · 7AQF · Record-derived Methods section",
-      "Actual Ankora Results inspector rendering the record-derived 7AQF AutoDock Vina 1.2.7 Methods section with 8 cited tools",
-      "Derived strictly from SQLite provenance records; never generic boilerplate prose.",
-    ],
-    es: [
-      "Exporta métodos derivados de registros reales.",
-      "Genera secciones Methods estructuradas y citas verificadas directamente desde artefactos SHA-256 inmutables, coordenadas exactas y versiones registradas.",
-      ["Trazabilidad verificada por bytes y SHA-256", "Huecos [not recorded] explícitos sin suposiciones", "Paquetes ZIP portátiles Export v4 con verificador"],
-      "Interfaz real · 7AQF · Sección Methods derivada de registros",
-      "Interfaz real de Ankora mostrando la sección Methods derivada de registros de AutoDock Vina 1.2.7 en 7AQF con 8 herramientas citadas",
-      "Redactado estrictamente desde la base de trazabilidad; sin plantillas genéricas.",
-    ],
+    en: {
+      title: "Draft your Methods section",
+      description: "Review the settings, versions and references recorded for this run. Copy a draft for your paper or export the campaign for a colleague.",
+      caption: "Actual interface · 7AQF · Record-derived Methods section",
+      alt: "Actual Ankora Results inspector rendering the record-derived 7AQF AutoDock Vina 1.2.7 Methods section with 8 cited tools",
+    },
+    es: {
+      title: "Redacta tus métodos",
+      description: "Consulta los parámetros, versiones y referencias de esta ejecución. Copia un borrador para tu artículo o exporta la campaña para compartirla.",
+      caption: "Interfaz real · 7AQF · Sección Methods derivada de registros",
+      alt: "Interfaz real de Ankora mostrando la sección Methods derivada de registros de AutoDock Vina 1.2.7 en 7AQF con 8 herramientas citadas",
+    },
   },
 };
 
+const onHome = !!document.querySelector("#workbench");
+const crossLinks = [...document.querySelectorAll('a[href^="./"], a[href^="science.html"]')];
 const stageNames = Object.keys(stages);
 const reducedMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 let language = new URL(location.href).searchParams.get("lang") === "es" ? "es" : "en";
 let currentStage = "inspect";
 let plateMode = reducedMotionQuery.matches ? "still" : "motion";
+// Keep previously shared links to research sections useful after the split.
+function forwardScienceAnchor() {
+  if (onHome && ["#science", "#screening", "#control"].includes(location.hash)) {
+    location.replace("science.html" + location.search + location.hash);
+  }
+}
+window.addEventListener("hashchange", forwardScienceAnchor);
+forwardScienceAnchor();
 const translate = key => (language === "es" ? spanish[key] : english[key]) ?? english[key] ?? key;
 const dialog = document.querySelector("#screenshot-dialog");
 const dialogImage = document.querySelector("#dialog-image");
@@ -440,7 +457,7 @@ function fullProvenance(stage, mode = plateMode) {
 
 function caption(key, mode = plateMode) {
   if (key === "stageCaption") {
-    return mode === "motion" ? stages[currentStage].videoCaption[language] : stages[currentStage][language][3];
+    return mode === "motion" ? stages[currentStage].videoCaption[language] : stages[currentStage][language].caption;
   }
   return translate(key);
 }
@@ -451,32 +468,49 @@ function syncPlateModeButtons() {
   }
 }
 
+const preview = document.querySelector("#workflow-video");
+let videoVisible = false;
+function playVideo(video) {
+  video.play().catch(error => {
+    if (error.name !== "AbortError" && video === preview && !video.hidden) setPlateMode("still");
+  });
+}
+if (preview) {
+  preview.addEventListener("error", () => setPlateMode("still"));
+  new IntersectionObserver(([entry]) => {
+    videoVisible = entry.isIntersecting;
+    if (videoVisible && !preview.hidden && !dialog.open) playVideo(preview);
+    else preview.pause();
+  }).observe(document.querySelector(".plate-viewport"));
+}
+
 function showStage(name, focus = false) {
   currentStage = name;
   const stage = stages[name];
   const content = stage[language];
   const stageIdx = stageNames.indexOf(name);
-  tablist.dataset.stageIndex = String(stageIdx);
-  tablist.style.setProperty("--stage-index", String(stageIdx));
+  document.querySelector("#next-stage span").textContent = stageIdx === stageNames.length-1 ? translate("restart") : translate("next");
 
   for (const tab of document.querySelectorAll("[data-stage]")) {
     const selected = tab.dataset.stage === name;
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
     if (selected && focus) tab.focus();
+    if (selected && tablist.scrollWidth > tablist.clientWidth) {
+      tablist.scrollLeft += tab.getBoundingClientRect().left - tablist.getBoundingClientRect().left
+        + (tab.clientWidth - tablist.clientWidth)/2;
+    }
   }
 
   document.querySelector("#workflow-panel").setAttribute("aria-labelledby", `tab-${name}`);
-  document.querySelector(".stage-index").textContent = `${language === "es" ? "LÁMINA I" : "PLATE I"} · ${stage.number} / 07`;
-  document.querySelector("#stage-title").textContent = content[0];
-  document.querySelector("#stage-description").textContent = content[1];
-  [...document.querySelectorAll("#stage-points li")].forEach((node, i) => { node.textContent = content[2][i]; });
-  document.querySelector("#stage-caveat").textContent = content[5];
+  document.querySelector(".stage-index").textContent = `${stage.number} / 07`;
+  document.querySelector("#stage-title").textContent = content.title;
+  document.querySelector("#stage-description").textContent = content.description;
 
   const image = document.querySelector("#workflow-image");
   const video = document.querySelector("#workflow-video");
   image.src = `assets/${stage.image}`;
-  image.alt = content[4];
+  image.alt = content.alt;
   [image.width, image.height] = stage.size;
   video.setAttribute("aria-label", stage.videoAlt[language]);
   [video.width, video.height] = stage.videoSize;
@@ -491,8 +525,9 @@ function showStage(name, focus = false) {
       video.dataset.activeSrc = nextVideoSrc;
       video.load();
     }
-    const playAttempt = video.play();
-    if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
+    // Stage four deliberately pairs a Windows Vina video with a Linux GNINA still.
+    video.poster = name === "screen" ? "" : image.src;
+    if (videoVisible) playVideo(video);
   } else {
     video.pause();
     video.hidden = true;
@@ -505,7 +540,7 @@ function showStage(name, focus = false) {
 
 function setPlateMode(next) {
   plateMode = next === "still" ? "still" : "motion";
-  showStage(currentStage);
+  if (onHome) showStage(currentStage);
 }
 
 function setLanguage(next) {
@@ -516,15 +551,24 @@ function setLanguage(next) {
   for (const node of document.querySelectorAll("[data-label-i18n]")) node.setAttribute("aria-label", translate(node.dataset.labelI18n));
   for (const button of document.querySelectorAll("[data-lang]")) button.setAttribute("aria-pressed", String(button.dataset.lang === next));
   document.querySelector("#site-nav").setAttribute("aria-label", next === "es" ? "Navegación principal" : "Main navigation");
-  tablist.setAttribute("aria-label", next === "es" ? "Explorar el flujo de Ankora" : "Explore the Ankora workflow");
+  tablist?.setAttribute("aria-label", next === "es" ? "Explorar el flujo de Ankora" : "Explore the Ankora workflow");
   document.querySelector(".language-switch").setAttribute("aria-label", next === "es" ? "Idioma" : "Language");
   document.querySelector(".brand").setAttribute("aria-label", next === "es" ? "Inicio de Ankora" : "Ankora home");
-  document.title = next === "es" ? "Ankora — Docking molecular, con el científico al mando" : "Ankora — Molecular docking, with the scientist in control";
+  document.title = onHome
+    ? (next === "es" ? "Ankora — Docking molecular y cribado virtual" : "Ankora — Molecular docking and virtual screening")
+    : (next === "es" ? "Ankora — Ciencia y validación" : "Ankora — Science and validation");
+  for (const link of crossLinks) {
+    const target = new URL(link.href);
+    if (next === "es") target.searchParams.set("lang", "es");
+    else target.searchParams.delete("lang");
+    link.href = target.href;
+  }
+  if (!onHome) return;
   showStage(currentStage);
   if (dialog.open) {
     const stage = stages[currentStage];
     dialogVideo.setAttribute("aria-label", stage.videoAlt[language]);
-    dialogImage.alt = stage[language][4];
+    dialogImage.alt = stage[language].alt;
     document.querySelector("#dialog-caption").textContent = caption(dialogCaptionKey, dialogMode);
     document.querySelector("#dialog-provenance").textContent = fullProvenance(stage, dialogMode);
   }
@@ -536,6 +580,13 @@ for (const button of document.querySelectorAll("[data-lang]")) button.addEventLi
   if (language === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", "es");
   history.replaceState(null, "", url);
 });
+
+function moveStage(delta) {
+  const index = stageNames.indexOf(currentStage);
+  showStage(stageNames[(index + delta + stageNames.length) % stageNames.length]);
+}
+document.querySelector("#prev-stage")?.addEventListener("click", () => moveStage(-1));
+document.querySelector("#next-stage")?.addEventListener("click", () => moveStage(1));
 
 for (const tab of document.querySelectorAll("[data-stage]")) {
   tab.addEventListener("click", () => showStage(tab.dataset.stage));
@@ -579,7 +630,7 @@ document.addEventListener("keydown", event => {
     menu.focus();
   }
 });
-matchMedia("(min-width: 821px)").addEventListener("change", closeMenu);
+matchMedia("(min-width: 901px)").addEventListener("change", closeMenu);
 
 for (const button of document.querySelectorAll("[data-lightbox-target]")) button.addEventListener("click", () => {
   const stage = stages[currentStage];
@@ -602,17 +653,21 @@ for (const button of document.querySelectorAll("[data-lightbox-target]")) button
     dialogVideo.hidden = true;
     dialogImage.hidden = false;
     const source = document.getElementById(button.dataset.lightboxTarget);
-    dialogImage.src = source.currentSrc || source.src;
+    dialogImage.src = source.src;
     dialogImage.alt = source.alt;
   }
   document.querySelector("#dialog-caption").textContent = caption(dialogCaptionKey, dialogMode);
   document.querySelector("#dialog-provenance").textContent = fullProvenance(stage, dialogMode);
+  preview.pause();
   dialog.showModal();
 });
 
-dialog.addEventListener("close", () => dialogVideo.pause());
-document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
+dialog?.addEventListener("close", () => {
+  dialogVideo.pause();
+  if (videoVisible && !preview.hidden) playVideo(preview);
+});
+document.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
+dialog?.addEventListener("click", event => {
   if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
@@ -625,7 +680,9 @@ function visitorUnavailable() {
   document.querySelector("#visitor-widget").hidden = true;
   document.querySelector("#visitor-unavailable").hidden = false;
 }
-visitorImage.addEventListener("error", visitorUnavailable);
-if (visitorImage.complete && visitorImage.naturalWidth === 0) visitorUnavailable();
+if (visitorImage) {
+  visitorImage.addEventListener("error", visitorUnavailable);
+  if (visitorImage.complete && visitorImage.naturalWidth === 0) visitorUnavailable();
+}
 
 setLanguage(language);

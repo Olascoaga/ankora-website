@@ -1,5 +1,27 @@
 # Website Validation
 
+## Product tour and separate Science page (13 December 2026)
+
+The homepage gives visitors a direct path to downloads and seven recorded steps.
+The bilingual Science page retains the three tables, links to underlying records,
+platform qualifications and limitations. Both pages use the existing Pages prefix.
+
+- Node 24.19.0 passed `npm run check` (26 deployed files, 6.56 MiB) and all
+  24 tests. The checks verify anchors, asset paths, sizes and SHA-256 digests,
+  including the 21,945-byte 7AQF model derived from the pinned gallery source.
+- Headless Edge 159.0.4402.55 passed the local browser checks in English and
+  Spanish at 320, 360, 390, 768, 960, 1280 and 1440 CSS pixels on the homepage
+  and 320, 390, 768, 960 and 1440 on Science. No horizontal page overflow,
+  browser errors or failed requests were observed. These are simulated viewports.
+- The 15 interaction checks cover rotation, pause, keyboard and drag, reduced
+  motion, an unavailable WebGL context, all seven videos, dialogs, the PDF,
+  legacy anchors, locale navigation, FAQ and static HTML without JavaScript.
+  The preview substituted the visitor widget locally. No live counter requests
+  were recorded.
+- Release asset names, sizes and SHA-256 digests were checked against GitHub
+  release metadata for `v0.1.0-beta.2`. No installer was repackaged or executed.
+  This check does not establish native Linux workstation acceptance.
+
 ## Recorded 7-Stage Step-by-Step Walkthrough Animations in Plate I (16 November 2026)
 
 Integrated seven SHA-256-locked, stage-specific step-by-step walkthrough animations (`dist/assets/walkthrough-01-inspect.mp4` through `walkthrough-07-methods.mp4`, `1280×720`, `30 fps` H.264 `yuv420p`, `2.17 MiB` combined across all 7 files) recorded from real `SERPINE1 7AQF/RV2` sessions on unified `main` (`36f1c0e9b11adb579920437d23298472ac948bcf` / `v0.1.0-beta.2`, local filesystem prefixes scrubbed) directly into the 7 tabs of **Plate I** (`#workbench`):

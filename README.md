@@ -7,38 +7,54 @@ The scientific application's repository remains [Olascoaga/Ankora](https://githu
 The official presentation is live at [olascoaga.github.io/ankora-website](https://olascoaga.github.io/ankora-website/)
 with a [Spanish version](https://olascoaga.github.io/ankora-website/?lang=es).
 Source is maintained separately at [Olascoaga/ankora-website](https://github.com/Olascoaga/ankora-website).
-No domain has been purchased and no beta installer is distributed here.
+Installers and companion sources are hosted on [GitHub Releases](https://github.com/Olascoaga/Ankora/releases/tag/v0.1.0-beta.2).
 
 ## Content
 
-- English and Spanish, with a shareable `?lang=es` preference.
-- Seven real workflow stages (`01 Inspect`, `02 Prepare`, `03 Define`, `04 Screen`, `05 Redock`, `06 Review`, `07 Methods`) presented in an optical Plate I workbench explorer with recorded looping step-by-step walkthrough animations (`walkthrough-01-inspect.mp4` through `walkthrough-07-methods.mp4`), a `Walkthrough` / `Still` toggle (`prefers-reduced-motion` defaults to `Still`), a graduated vernier scale, keyboard navigation, native `<dialog>` enlargement, and byte-verified `SHA-256` provenance captions.
-- Explicit scientific contract (`Table 1`, five booktabs invariants) detailing immutable SHA-256 artifacts, selective chemistry, separate scoring families, in-place heavy-atom RMSD (sampling vs ranking) and record-derived `Methods`.
-- Local execution matrix (`Table 2`) across four engines (`AutoDock Vina 1.2.7`, `AutoDock4 4.2.6`, `AutoDock-GPU 1.6`, and Linux `GNINA 1.3.3` with optional 1-click offline CUDA 12.8 pack).
-- Linked frozen validation index (`Table 3`) separating scientific validation records (`7AQF`, `6OCO`, `LIT-PCBA`) from the machine-verified 3-platform / 130-record engineering matrix (`PLATFORM_STATUS.md`), disclosing unfavorable outcomes and the pending bare-metal Linux workstation gate (`Gate D6`).
-- The updated 34-page / 20-figure illustrated PDF guide (`Ankora-User-Guide.pdf`), repository/citation references (`[1]–[3]`, author ORCID `0009-0008-5522-7938`) and native FAQ.
-- Direct verified offline pre-release downloads (`v0.1.0-beta.2` on GitHub Releases, never inside `dist/`) for Windows 11 x64, Linux x86_64 RC, and the verifiable `7AQF/RV2` demo case.
-- A compact colophon visit counter and country map in the footer, with a visible privacy disclosure.
-- No third-party executable scripts, external fonts, first-party cookies, runtime API or build dependencies.
-  The explicitly authorized Flag Counter image separately measures website visits.
+The [homepage](https://olascoaga.github.io/ankora-website/) helps someone evaluate
+Ankora, watch a real workflow and choose a download. [Science](https://olascoaga.github.io/ankora-website/science.html)
+covers the method, engine versions, validation records and known limitations.
+Both pages support English and Spanish. A shared link with `?lang=es` retains
+Spanish when moving between the pages.
 
-All seven walkthrough animations, seven still captures, and the 34-page guide (`16` hashed assets total) are SHA-256-locked in
-`dist/assets/content-evidence.json` against Ankora's reviewed source and documentation
-(unified `main` commit `36f1c0e9b11adb579920437d23298472ac948bcf`). Six captures use
-read-only 7AQF Obsidian views on Windows 11 x64 (`structure.jpg`, `receptor.jpg`,
-`binding-site.jpg`, `redocking.jpg`, `pose-review.jpg`, `methods.jpg`), and stage
-`04 Screen` (`gnina-screening.png`) is a real native Linux WSLg WebDriver capture
-of `GNINA 1.3.3` CUDA screening on `1HSG` (`RTX 5050`, `LINUX_GNINA_SCREENING_WSLG.md`).
-The library graphic (`library-workflow.svg`) is explicitly labeled as a workflow
-schematic, not a screenshot or calculated result. Scientific values and capability
-claims are sourced from the linked public records; there are no invented
-endorsements, users, benchmark outcomes or performance promises.
+- The tour has seven recorded steps from structure inspection to Methods. Switch
+  between video and screenshot, use the keyboard to change steps, or enlarge
+  a step for its full SHA-256 digest. Reduced motion defaults to still images.
+- The downloads section links to the unsigned Windows 11 x64 beta, Linux x86_64
+  release candidate, optional two-part Linux GNINA CUDA pack, checksums and the
+  7AQF/RV2 demo. Resources include the illustrated PDF, citation and FAQ.
+- The Science page separates the 7AQF, 6OCO and LIT-PCBA records from platform
+  checks, including the pending native Linux workstation gate. Existing links
+  to `#control`, `#screening` and `#science` continue to work with JavaScript.
+- Only the homepage has the authorized Flag Counter image and privacy notice.
+  The site uses local scripts and fonts. It requires no build, runtime API or
+  scientific backend.
 
-The presentation uses an Instrument Monograph ("Lámina y Tabla") visual architecture:
-design tokens in `assets/obsidian.css` and a continuous `#0b0c0e` carbon layout in
-`assets/site.css` (12-column editorial grid, hairline booktabs tables, zero drop-shadows).
-EN/ES navigation, keyboard gallery, native disclosures and modal enlargement stay
-functional without adding third-party scripts or fonts.
+### Media and provenance
+
+`dist/assets/content-evidence.json` pins 16 media files by SHA-256, including
+seven walkthroughs, seven stills, the workflow schematic and the PDF guide.
+The recordings and six stills show 7AQF on Windows. Step 04 pairs a Windows
+Vina recording with a separate Linux WSLg GNINA 1.3.3 CUDA screenshot on 1HSG.
+The caption and digest identify the selected media in each mode.
+
+The interactive illustration on the homepage uses the deposited coordinates
+of [7AQF](https://www.rcsb.org/structure/7AQF), chain A and RV2 A:401.
+`assets/structure.js` renders the ribbon and ligand locally in WebGL and
+falls back to the existing structure image if needed. The model is decorative.
+It performs no docking and makes no prediction.
+
+The model is already committed in `dist/assets/7aqf.js`. To reproduce it
+offline, use Python with Gemmi 0.7.5 and the original mmCIF identified by
+`cover.source_sha256` in the manifest.
+
+```text
+python scripts/extract-structure.py 7AQF.cif
+npm run check
+```
+
+The extractor rejects different input bytes. The site check verifies the
+generated model against `cover.sha256`.
 
 ## Local review
 
@@ -123,7 +139,8 @@ installer downloads require a separately authorized distribution/release step.
 
 ## Updating
 
-Change `dist/index.html`, `dist/assets/site.css` and `dist/assets/site.js` directly.
+Edit `dist/index.html`, `dist/science.html`, `dist/assets/site.css` and
+`dist/assets/site.js` directly.
 Language strings are set as text, never injected as HTML. Keep the English/Spanish
 copy and source-evidence manifest synchronized, then rerun checks and browser QA.
 The shipped app's engine version, platform and validation status are not inferred
